@@ -295,14 +295,16 @@ test('a stop and init restart builds a new MongoClient and can insert and log ag
 
 // runs in a child process with a fresh Legal Deva and no database, so it does not
 // share the bound func object or MongoClient with the tests that use LEGAL.
-test('write_log, insert, and add reject when no MongoDB client is built', async () => {
+test('write_log skips, and insert and add reject, when no MongoDB client is built', async () => {
 	const code = [
 		`const {default: LEGAL} = await import(${JSON.stringify(new URL('./index.js', import.meta.url).href)});`,
 		'await LEGAL.init(JSON.parse(process.env.LEGAL_TEST_CLIENT));',
 		"const payload = {content: 'no mongo'};",
 		"const packet = {q: {text: 'no mongo', meta: {params: []}}};",
+		"const skipped = await LEGAL.func.write_log('finish', {id: {uid: 'write-log-missing-1'}, content: 'no mongo'});",
+		'if (skipped !== undefined) {console.log("BAD:func.write_log did not skip"); process.exit(4);}',
+		'console.log("SKIPPED:func.write_log");',
 		'for (const [label, run] of [',
-		"	['func.write_log', () => LEGAL.func.write_log('finish', {id: {uid: 'write-log-missing-1'}, content: 'no mongo'})],",
 		"	['func.insert', () => LEGAL.func.insert({collection: 'laws', data: payload})],",
 		"	['methods.add', () => LEGAL.methods.add(packet)],",
 		']) {',
