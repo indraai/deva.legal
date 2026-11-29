@@ -43,10 +43,12 @@ const LegalDeva = new Deva({
 	listeners: {
 		// log the answer on complete
 		'devacore:finish'(packet) {
+			if (!this._active) return;
 			this.func.write_log('finish', packet);
 		},
 		// log the answer on complete
 		'devacore:complete'(packet) {
+			if (!this._active) return;
 			this.func.write_log('complete', packet);
 		},
 	},
@@ -58,11 +60,13 @@ const LegalDeva = new Deva({
 		/**************
 		func: write_log
 		params: type, packet
-		describe: this is the log file writer function that handles 
-		writing for finish and complete for complete chain of custody.
+		describe: Log file writer function that handles 
+		writing logs for the listeners actively logging 
+		data.
 		***************/
 		async write_log(type, packet) {
 			let result = false;
+			if (!this.modules.client) return;
 			const database = this.modules.client.db(this.vars.log);
 			const collection = database.collection(type);
 			result = await collection.insertOne(packet);
@@ -72,7 +76,7 @@ const LegalDeva = new Deva({
 		/**************
 		func: insert
 		params: opts
-		describe: the insert function that inserts into the specified collection.
+		describe: Inserts opts data into the specified collection.
 		***************/
 		async insert(opts) {
 			this.action('func', `insert`);
@@ -89,7 +93,7 @@ const LegalDeva = new Deva({
 		/**************
 		func: update
 		params: opts
-		describe: the update function that update into the specified collection.
+		describe: Update into the specified collection.
 		***************/
 		async update(opts) {
 			this.action('func', 'update');
