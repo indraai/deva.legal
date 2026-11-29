@@ -125,6 +125,7 @@
       }
     },
     "vars": {
+      "pending": false,
       "messages": {
         "init": "🟠 INIT",
         "start": "🔵 START",

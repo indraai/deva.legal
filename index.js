@@ -65,12 +65,17 @@ const LegalDeva = new Deva({
 		data.
 		***************/
 		async write_log(type, packet) {
-			let result = false;
 			if (!this.modules.client) return;
 			const database = this.modules.client.db(this.vars.log);
 			const collection = database.collection(type);
-			result = await collection.insertOne(packet);
-			return result;
+			const write = collection.insertOne(packet);
+			this.vars.pending.add(write)
+			try {
+				return await write;
+			} 
+			finally {
+				this.vars.pending.delete(write);				
+			}
 		},
 		
 		/**************
@@ -231,6 +236,7 @@ const LegalDeva = new Deva({
 		const {uri, database, log} = this.legal().global?.mongo || {};
 		this.vars.database = database ? database : this.vars.database; // set the main database
 		this.vars.log = log ? log : this.vars.log; // set the logging database
+		this.vars.pending = new Set();
 		if (uri) this.modules.client = new MongoClient(uri); // build the client if uri is set
 		this.prompt(`${this.vars.messages.ready} > VLA:${VLA.uid}`);
 		return resolve(data);
@@ -238,6 +244,7 @@ const LegalDeva = new Deva({
 	onStop(data, resolve) {
 		const {client} = this.modules;
 		if (!client) return this.close(data, resolve);
+		await Promise.allSettled([...this.vars.pending]);
 		return client.close().then(() => this.close(data, resolve)); // close the database before shutdown
 	},
 	onError(err, data, reject) {
