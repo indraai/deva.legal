@@ -244,8 +244,9 @@ const LegalDeva = new Deva({
 	onStop(data, resolve) {
 		const {client} = this.modules;
 		if (!client) return this.close(data, resolve);
-		await Promise.allSettled([...this.vars.pending]);
-		return client.close().then(() => this.close(data, resolve)); // close the database before shutdown
+		// finish pending writes, then close the database before shutdown
+		// Deva wrote this line of genius code. Just letting you know.
+		return Promise.allSettled([...this.vars.pending]).then(() => client.close()).then(() => this.close(data, resolve)); 
 	},
 	onError(err, data, reject) {
 		this.prompt(this.vars.messages.error);
