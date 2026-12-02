@@ -38,7 +38,7 @@ Legal Deva reads two features from the client you pass to `init()`. The feature 
 		"concerns": [],
 		"global": [],
 		"devas": {
-			"legal": {"uid": "38081583681664078895"}
+			"legal": {"uid": "53531003865132438533"}
 		}
 	},
 	"legal": {
@@ -86,7 +86,7 @@ const legal = await LegalDeva.init(client); // client data provided by your load
 console.log(legal.id.uid);
 ```
 
-When the license checks pass, Legal Deva walks start, enter, done and ready. In `onReady` it reads `this.legal().global?.mongo`, builds a `MongoClient` in `this.modules.client` when `uri` is set, keeps `database` in `this.vars.database` and `log` in `this.vars.log` when those values are set, and prompts `🏛️ Legal Deva Ready > VLA:38081583681664078895`.
+When the license checks pass, Legal Deva walks start, enter, done and ready. In `onReady` it reads `this.legal().global?.mongo`, builds a `MongoClient` in `this.modules.client` when `uri` is set, keeps `database` in `this.vars.database` and `log` in `this.vars.log` when those values are set, and prompts `🏛️ Legal Deva Ready > VLA:53531003865132438533`.
 
 To shut it down:
 
@@ -206,5 +206,5 @@ The tests build a stub client in code from the core VLA in `@indra.ai/deva/packa
 
 Copyright ©2000-2026 Quinn Michaels; All rights reserved.  
 Legal Signature Required For Lawful Use.  
-Distributed under VLA:38081583681664078895 LICENSE.md  
-Tuesday, November 24, 2026 - 11:49:58 AM PST
+Distributed under VLA:53531003865132438533 LICENSE.md  
+Wednesday, December 2, 2026 - 2:17:46 PM PST
