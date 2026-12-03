@@ -1,5 +1,7 @@
 # Legal Deva
 
+[![npm](https://img.shields.io/npm/v/@indra.ai/deva.legal)](https://www.npmjs.com/package/@indra.ai/deva.legal) [![Tests](https://github.com/indraai/deva.legal/actions/workflows/test.yml/badge.svg)](https://github.com/indraai/deva.legal/actions/workflows/test.yml)
+
 Legal Deva is the legal agent for Indra.ai and Deva.world, based on Vedic Tradition. Its agent key is `legal`. It stores laws in a MongoDB `laws` collection, searches them with a text index, and keeps a chain-of-custody log of `devacore:finish` and `devacore:complete` packets in a MongoDB log database. Commands talk to it directly with `/add` or `/search` or, from another Deva, with `#legal add`.
 
 ## Requirements
