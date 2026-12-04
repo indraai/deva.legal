@@ -6,9 +6,9 @@ Legal Deva is the legal agent for Indra.ai and Deva.world, based on Vedic Tradit
 
 ## Requirements
 
-- Node.js with npm. Legal Deva's `package.json` sets no `engines`. Deva Core 1.67.26 declares `"node": ">=22"` and `"npm": ">=9.5.1"` in its own `package.json`.
+- Node.js with npm. Legal Deva's `package.json` sets `"node": ">=22"` and `"npm": ">=9.5.1"`. Deva Core declares `"node": ">=22"` and `"npm": ">=9.5.1"` in its own `package.json`.
 - A project with `"type": "module"` in its `package.json`. Legal Deva is an ES module.
-- `@indra.ai/deva` `^1.67.26` (Deva Core) and `mongodb` `^7.9.1`. Both install with Legal Deva.
+- `@indra.ai/deva` (Deva Core) and `mongodb`. Both install with Legal Deva.
 - A MongoDB server if you want laws and logs saved. A local `mongod` at `mongodb://127.0.0.1:27017` is enough.
 
 ## Install
@@ -26,7 +26,7 @@ import LegalDeva from '@indra.ai/deva.legal';
 A running Deva carries two separate licenses, and each is checked on its own.
 
 - **The core license** comes through the client data as `client.VLA`. Deva Core checks it against the core package's VLA at the start of `init`.
-- **The agent license** comes through the license feature data as `features.license.devas.legal`. Deva Core 1.67.26 checks it against the VLA in Legal Deva's own `package.json` right after the features load and before `onInit`. Legal Deva has no `onInit` of its own, so it has no license check of its own to change or remove.
+- **The agent license** comes through the license feature data as `features.license.devas.legal`. Deva Core checks it against the VLA in Legal Deva's own `package.json` right after the features load and before `onInit`. Legal Deva has no `onInit` of its own, so it has no license check of its own to change or remove.
 
 The agent check compares the sha256 of the whole VLA object, so every field has to match exactly.
 
