@@ -181,7 +181,7 @@ test('legal help pages name the Deva and carry the package license', async () =>
 // this uses a fresh instance so it does not change the methods on LEGAL.
 test('feature methods from feature/methods.js load at runtime', async () => {
 	assert.deepEqual(Object.keys(featureMethods), FEATURE_KEYS, 'feature export names');
-	// assert.equal(typeof featureMethods.legal, 'function', 'feature.legal');
+	assert.equal(typeof featureMethods.legal, 'function', 'feature.legal');
 	const {default: FEATURE} = await import('./index.js?feature');
 	const data = await FEATURE.init(client(pkg.VLA, false, MONGO_URI, featureMethods));
 	assert.equal(typeof data.ready, 'number', 'feature instance reaches ready');
