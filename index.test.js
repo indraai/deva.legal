@@ -25,7 +25,7 @@ const DIR = dirname(fileURLToPath(import.meta.url));
 const STAGES = ['start', 'enter', 'done', 'ready'];
 const TIERS = ['md5', 'sha256', 'sha512'];
 const PLACEHOLDER = /::[a-z-]+::|\{\{profile\.[a-z]+\}\}/;
-const FEATURE_KEYS = ['legal'];
+const FEATURE_KEYS = [];
 
 // test databases: the uri can change, the names are fixed so the after hook only ever drops the test databases.
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017';
@@ -181,11 +181,9 @@ test('legal help pages name the Deva and carry the package license', async () =>
 // this uses a fresh instance so it does not change the methods on LEGAL.
 test('feature methods from feature/methods.js load at runtime', async () => {
 	assert.deepEqual(Object.keys(featureMethods), FEATURE_KEYS, 'feature export names');
-	assert.equal(typeof featureMethods.legal, 'function', 'feature.legal');
 	const {default: FEATURE} = await import('./index.js?feature');
 	const data = await FEATURE.init(client(pkg.VLA, false, MONGO_URI, featureMethods));
 	assert.equal(typeof data.ready, 'number', 'feature instance reaches ready');
-	assert.equal(typeof FEATURE.methods.legal, 'function', 'the feature loader binds legal');
 	assert.equal(typeof FEATURE.methods.add, 'function', 'add stays on methods');
 	assert.equal(typeof FEATURE.methods.search, 'function', 'search stays on methods');
 	await FEATURE.stop();

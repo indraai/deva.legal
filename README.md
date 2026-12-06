@@ -129,7 +129,7 @@ Talk to Legal Deva with `/add` or `/search` when it is the current agent, or wit
 
 ## Feature methods
 
-`feature/methods.js` exports a `legal(packet)` method. The feature loader binds it at runtime from `client.features.legal.methods` onto the Deva's `methods`. The method calls `this.methods.sign('legal', 'default', packet)` and returns that result. `add` and `search` stay on `methods` from `index.js`.
+The feature loader binds the methods it exports at runtime from `client.features.legal.methods` onto the Deva's `methods`. It is empty for now while the feature methods are developed. `add` and `search` stay on `methods` from `index.js`.
 
 ## Help
 
@@ -142,7 +142,6 @@ Help lives in Feecting files. `help/main.feecting` is the main help page, with t
 | `write_log` | func | Inserts a packet into a named collection in the log database, as described above. It lives in `index.js`. |
 | `insert`, `update`, `search` | func | Write and search laws in `this.vars.database`, as described above. They live in `index.js`. |
 | `add`, `search` | method | The `/add` and `/search` commands, also in `index.js`. |
-| `legal` | feature method | The `legal(packet)` method in `feature/methods.js`, bound at runtime. |
 | `devacore:finish`, `devacore:complete` | listeners | Call `func.write_log` with `'finish'` and `'complete'`. They do not check `this._active`, and they do not await the write. |
 | `translate`, `parse`, `process` | utils | Each returns its input trimmed. |
 | `onReady` | lifecycle | Reads mongo from `this.legal().global?.mongo`, builds the MongoDB client when `uri` is set, keeps existing `database` and `log` values when those fields are omitted, and prompts the ready message. |
@@ -195,7 +194,7 @@ The tests build a stub client in code from the core VLA in `@indra.ai/deva/packa
 | --- | --- |
 | `index.js` | The Legal Deva: utils, `func.write_log`, `func.insert`, `func.update`, `func.search`, `methods.add`, `methods.search`, the finish and complete listeners, and the lifecycle hooks. |
 | `package.json` | Package info, the package VLA, and the agent and vars data under `data`. |
-| `feature/methods.js` | The `legal(packet)` feature method that the feature loader binds at runtime. |
+| `feature/methods.js` | Feature methods that the feature loader binds at runtime (empty for now). |
 | `help/main.feecting` | The main help page and the license block. |
 | `help/header.feecting` | The help header, including the amendments block. |
 | `help/corpus.feecting` | The help corpus. |
