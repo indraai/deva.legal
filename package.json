@@ -71,7 +71,7 @@
   },
   "homepage": "https://deva.world/devas/legal",
   "dependencies": {
-    "@indra.ai/deva": "^1.68.12",
+    "@indra.ai/deva": "^1.68.13",
     "mongodb": "^7.10.0"
   },
   "eslintConfig": {
